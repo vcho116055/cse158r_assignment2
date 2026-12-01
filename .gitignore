@@ -1,5 +1,30 @@
+# Assignment spec
 158 _ 258 2026 Assignment 2.pdf
 *.pdf
+
+# Raw data (Oracle's Elixir CSVs, ~80MB each; re-download with gdown)
 data/
+*.csv
+
+# Presentation recordings
+*.mp4
+*.mov
+*.mkv
+
+# Python / Jupyter
 .ipynb_checkpoints/
 __pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# Local Claude Code settings
+.claude/settings.local.json
