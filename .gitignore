@@ -1,0 +1,5 @@
+158 _ 258 2026 Assignment 2.pdf
+*.pdf
+data/
+.ipynb_checkpoints/
+__pycache__/
