@@ -7312,7 +7312,6 @@ a.anchor-link {
                     processEnvironments: true
                 },
                 displayAlign: 'center',
-                messageStyle: 'none',
                 CommonHTML: {
                     linebreaks: {
                     automatic: true
@@ -7332,12 +7331,7 @@ a.anchor-link {
     if (!diagrams.length) {
       return;
     }
-    const mermaid = (await import("https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.10.0/mermaid.esm.min.mjs")).default;
-    const elkUrl = "https://cdnjs.cloudflare.com/ajax/libs/mermaid-layout-elk/0.1.9/mermaid-layout-elk.esm.min.mjs";
-    if(elkUrl) {
-      const elkLayouts = (await import(elkUrl)).default;
-      mermaid.registerLayoutLoaders(elkLayouts);
-    }
+    const mermaid = (await import("https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.7.0/mermaid.esm.min.mjs")).default;
     const parser = new DOMParser();
 
     mermaid.initialize({
@@ -7434,8 +7428,7 @@ a.anchor-link {
      * Post-process to ensure mermaid diagrams contain only valid SVG and XHTML.
      */
     function cleanMermaidSvg(svg) {
-      svg = svg.replace(RE_VOID_ELEMENT, replaceVoidElement);
-      return `${SVG_XML_HEADER}${svg}`;
+      return svg.replace(RE_VOID_ELEMENT, replaceVoidElement);
     }
 
 
@@ -7461,285 +7454,6 @@ a.anchor-link {
       }
       return `<${tag} ${rest}>`;
     }
-
-
-  /**
-   * Named HTML entities with their decimal equivalent codes.
-   *
-   * @see https://www.w3.org/TR/WD-html40-970708/sgml/entities.html
-   * */
-  const HTML_ENTITIES = `<!ENTITY Aacute "&#193;">
-<!ENTITY aacute "&#225;">
-<!ENTITY Acirc "&#194;">
-<!ENTITY acirc "&#226;">
-<!ENTITY acute "&#180;">
-<!ENTITY AElig "&#198;">
-<!ENTITY aelig "&#230;">
-<!ENTITY Agrave "&#192;">
-<!ENTITY agrave "&#224;">
-<!ENTITY alefsym "&#8501;">
-<!ENTITY Alpha "&#913;">
-<!ENTITY alpha "&#945;">
-<!ENTITY amp "&#38;">
-<!ENTITY and "&#8869;">
-<!ENTITY ang "&#8736;">
-<!ENTITY Aring "&#197;">
-<!ENTITY aring "&#229;">
-<!ENTITY asymp "&#8776;">
-<!ENTITY Atilde "&#195;">
-<!ENTITY atilde "&#227;">
-<!ENTITY Auml "&#196;">
-<!ENTITY auml "&#228;">
-<!ENTITY bdquo "&#8222;">
-<!ENTITY Beta "&#914;">
-<!ENTITY beta "&#946;">
-<!ENTITY brvbar "&#166;">
-<!ENTITY bull "&#8226;">
-<!ENTITY cap "&#8745;">
-<!ENTITY Ccedil "&#199;">
-<!ENTITY ccedil "&#231;">
-<!ENTITY cedil "&#184;">
-<!ENTITY cent "&#162;">
-<!ENTITY Chi "&#935;">
-<!ENTITY chi "&#967;">
-<!ENTITY circ "&#710;">
-<!ENTITY clubs "&#9827;">
-<!ENTITY cong "&#8773;">
-<!ENTITY copy "&#169;">
-<!ENTITY crarr "&#8629;">
-<!ENTITY cup "&#8746;">
-<!ENTITY curren "&#164;">
-<!ENTITY dagger "&#8224;">
-<!ENTITY Dagger "&#8225;">
-<!ENTITY darr "&#8595;">
-<!ENTITY dArr "&#8659;">
-<!ENTITY deg "&#176;">
-<!ENTITY Delta "&#916;">
-<!ENTITY delta "&#948;">
-<!ENTITY diams "&#9830;">
-<!ENTITY divide "&#247;">
-<!ENTITY Eacute "&#201;">
-<!ENTITY eacute "&#233;">
-<!ENTITY Ecirc "&#202;">
-<!ENTITY ecirc "&#234;">
-<!ENTITY Egrave "&#200;">
-<!ENTITY egrave "&#232;">
-<!ENTITY empty "&#8709;">
-<!ENTITY emsp "&#8195;">
-<!ENTITY ensp "&#8194;">
-<!ENTITY epsilon "&#949;">
-<!ENTITY Epsilon "&#917;">
-<!ENTITY equiv "&#8801;">
-<!ENTITY Eta "&#919;">
-<!ENTITY eta "&#951;">
-<!ENTITY ETH "&#208;">
-<!ENTITY eth "&#240;">
-<!ENTITY Euml "&#203;">
-<!ENTITY euml "&#235;">
-<!ENTITY exist "&#8707;">
-<!ENTITY fnof "&#402;">
-<!ENTITY forall "&#8704;">
-<!ENTITY frac12 "&#189;">
-<!ENTITY frac14 "&#188;">
-<!ENTITY frac34 "&#190;">
-<!ENTITY frasl "&#8260;">
-<!ENTITY Gamma "&#915;">
-<!ENTITY gamma "&#947;">
-<!ENTITY ge "&#8805;">
-<!ENTITY gt "&#62;">
-<!ENTITY harr "&#8596;">
-<!ENTITY hArr "&#8660;">
-<!ENTITY hearts "&#9829;">
-<!ENTITY hellip "&#8230;">
-<!ENTITY Iacute "&#205;">
-<!ENTITY iacute "&#237;">
-<!ENTITY Icirc "&#206;">
-<!ENTITY icirc "&#238;">
-<!ENTITY iexcl "&#161;">
-<!ENTITY Igrave "&#204;">
-<!ENTITY igrave "&#236;">
-<!ENTITY image "&#8465;">
-<!ENTITY infin "&#8734;">
-<!ENTITY int "&#8747;">
-<!ENTITY Iota "&#921;">
-<!ENTITY iota "&#953;">
-<!ENTITY iquest "&#191;">
-<!ENTITY isin "&#8712;">
-<!ENTITY Iuml "&#207;">
-<!ENTITY iuml "&#239;">
-<!ENTITY Kappa "&#922;">
-<!ENTITY kappa "&#954;">
-<!ENTITY Lambda "&#923;">
-<!ENTITY lambda "&#955;">
-<!ENTITY lang "&#9001;">
-<!ENTITY laquo "&#171;">
-<!ENTITY larr "&#8592;">
-<!ENTITY lArr "&#8656;">
-<!ENTITY lceil "&#8968;">
-<!ENTITY ldquo "&#8220;">
-<!ENTITY le "&#8804;">
-<!ENTITY lfloor "&#8970;">
-<!ENTITY lowast "&#8727;">
-<!ENTITY loz "&#9674;">
-<!ENTITY lrm "&#8206;">
-<!ENTITY lsaquo "&#8249;">
-<!ENTITY lsquo "&#8216;">
-<!ENTITY lt "&#60;">
-<!ENTITY macr "&#175;">
-<!ENTITY mdash "&#8212;">
-<!ENTITY micro "&#181;">
-<!ENTITY middot "&#183;">
-<!ENTITY minus "&#8722;">
-<!ENTITY Mu "&#924;">
-<!ENTITY mu "&#956;">
-<!ENTITY nabla "&#8711;">
-<!ENTITY nbsp "&#160;">
-<!ENTITY ndash "&#8211;">
-<!ENTITY ne "&#8800;">
-<!ENTITY ni "&#8715;">
-<!ENTITY not "&#172;">
-<!ENTITY notin "&#8713;">
-<!ENTITY nsub "&#8836;">
-<!ENTITY Ntilde "&#209;">
-<!ENTITY ntilde "&#241;">
-<!ENTITY Nu "&#925;">
-<!ENTITY nu "&#957;">
-<!ENTITY Oacute "&#211;">
-<!ENTITY oacute "&#243;">
-<!ENTITY Ocirc "&#212;">
-<!ENTITY ocirc "&#244;">
-<!ENTITY OElig "&#338;">
-<!ENTITY oelig "&#339;">
-<!ENTITY Ograve "&#210;">
-<!ENTITY ograve "&#242;">
-<!ENTITY oline "&#8254;">
-<!ENTITY Omega "&#937;">
-<!ENTITY omega "&#969;">
-<!ENTITY Omicron "&#927;">
-<!ENTITY omicron "&#959;">
-<!ENTITY oplus "&#8853;">
-<!ENTITY or "&#8870;">
-<!ENTITY ordf "&#170;">
-<!ENTITY ordm "&#186;">
-<!ENTITY Oslash "&#216;">
-<!ENTITY oslash "&#248;">
-<!ENTITY Otilde "&#213;">
-<!ENTITY otilde "&#245;">
-<!ENTITY otimes "&#8855;">
-<!ENTITY Ouml "&#214;">
-<!ENTITY ouml "&#246;">
-<!ENTITY para "&#182;">
-<!ENTITY part "&#8706;">
-<!ENTITY permil "&#8240;">
-<!ENTITY perp "&#8869;">
-<!ENTITY Phi "&#934;">
-<!ENTITY phi "&#966;">
-<!ENTITY Pi "&#928;">
-<!ENTITY pi "&#960;">
-<!ENTITY piv "&#982;">
-<!ENTITY plusmn "&#177;">
-<!ENTITY pound "&#163;">
-<!ENTITY prime "&#8242;">
-<!ENTITY Prime "&#8243;">
-<!ENTITY prod "&#8719;">
-<!ENTITY prop "&#8733;">
-<!ENTITY Psi "&#936;">
-<!ENTITY psi "&#968;">
-<!ENTITY quot "&#34;">
-<!ENTITY radic "&#8730;">
-<!ENTITY rang "&#9002;">
-<!ENTITY raquo "&#187;">
-<!ENTITY rarr "&#8594;">
-<!ENTITY rArr "&#8658;">
-<!ENTITY rceil "&#8969;">
-<!ENTITY rdquo "&#8221;">
-<!ENTITY real "&#8476;">
-<!ENTITY reg "&#174;">
-<!ENTITY rfloor "&#8971;">
-<!ENTITY Rho "&#929;">
-<!ENTITY rho "&#961;">
-<!ENTITY rlm "&#8207;">
-<!ENTITY rsaquo "&#8250;">
-<!ENTITY rsquo "&#8217;">
-<!ENTITY sbquo "&#8218;">
-<!ENTITY Scaron "&#352;">
-<!ENTITY scaron "&#353;">
-<!ENTITY sdot "&#8901;">
-<!ENTITY sect "&#167;">
-<!ENTITY shy "&#173;">
-<!ENTITY Sigma "&#931;">
-<!ENTITY sigma "&#963;">
-<!ENTITY sigmaf "&#962;">
-<!ENTITY sim "&#8764;">
-<!ENTITY spades "&#9824;">
-<!ENTITY sub "&#8834;">
-<!ENTITY sube "&#8838;">
-<!ENTITY sum "&#8721;">
-<!ENTITY sup "&#8835;">
-<!ENTITY sup1 "&#185;">
-<!ENTITY sup2 "&#178;">
-<!ENTITY sup3 "&#179;">
-<!ENTITY supe "&#8839;">
-<!ENTITY szlig "&#223;">
-<!ENTITY Tau "&#932;">
-<!ENTITY tau "&#964;">
-<!ENTITY there4 "&#8756;">
-<!ENTITY Theta "&#920;">
-<!ENTITY theta "&#952;">
-<!ENTITY thetasym "&#977;">
-<!ENTITY thinsp "&#8201;">
-<!ENTITY THORN "&#222;">
-<!ENTITY thorn "&#254;">
-<!ENTITY tilde "&#732;">
-<!ENTITY times "&#215;">
-<!ENTITY trade "&#8482;">
-<!ENTITY Uacute "&#218;">
-<!ENTITY uacute "&#250;">
-<!ENTITY uarr "&#8593;">
-<!ENTITY uArr "&#8657;">
-<!ENTITY Ucirc "&#219;">
-<!ENTITY ucirc "&#251;">
-<!ENTITY Ugrave "&#217;">
-<!ENTITY ugrave "&#249;">
-<!ENTITY uml "&#168;">
-<!ENTITY upsih "&#978;">
-<!ENTITY Upsilon "&#933;">
-<!ENTITY upsilon "&#965;">
-<!ENTITY Uuml "&#220;">
-<!ENTITY uuml "&#252;">
-<!ENTITY weierp "&#8472;">
-<!ENTITY Xi "&#926;">
-<!ENTITY xi "&#958;">
-<!ENTITY Yacute "&#221;">
-<!ENTITY yacute "&#253;">
-<!ENTITY yen "&#165;">
-<!ENTITY Yuml "&#376;">
-<!ENTITY yuml "&#255;">
-<!ENTITY Zeta "&#918;">
-<!ENTITY zeta "&#950;">
-<!ENTITY zwj "&#8205;">
-<!ENTITY zwnj "&#8204;">`.replace(/\n/g, ' ');
-
-  /**
-   * A reasonably strict xml declaration.
-   */
-  const XML_DECL = '<?xml version="1.0" standalone="no"?>';
-
-  /**
-   * The beginning of the XML doctype declaration.
-   */
-  const DOCTYPE_START = `<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd" [`;
-
-  /**
-   * The end of the XML docype declaration.
-   */
-  const DOCTYPE_END = ']>';
-
-  /**
-   * A full header for an SVG XML document.
-   */
-  const SVG_XML_HEADER = `${XML_DECL}
-    ${DOCTYPE_START}${HTML_ENTITIES}${DOCTYPE_END}`;
 
     void Promise.all([...diagrams].map(renderOneMarmaid));
   });
@@ -7802,10 +7516,9 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Who-Picks-What?-Personalized-Next-Pick-Recommendation-for-Professional-League-of-Legends-Drafts">Who Picks What? Personalized Next-Pick Recommendation for Professional League of Legends Drafts<a class="anchor-link" href="#Who-Picks-What?-Personalized-Next-Pick-Recommendation-for-Professional-League-of-Legends-Drafts">¶</a></h1><p><strong>CSE 158/258 — Assignment 2</strong></p>
-<p>In every professional League of Legends game, two teams take turns banning and picking champions (the <em>draft</em>) before the game starts. Analysts and coaches spend hours on draft prep: <em>"If we ban Azir, what will they first-pick? If they lock in Rumble, what's their next pick?"</em></p>
-<p>We frame this as a <strong>personalized, sequential recommendation problem</strong>: given the state of a draft (what's been banned and picked, which team is drafting, who is on that team, what the current meta is), <strong>rank all champions by how likely the drafting team is to pick each one next.</strong></p>
-<p><strong>Roadmap (matches the 5 graded sections)</strong></p>
+<h1 id="Who-Picks-What?-Personalized-Next-Pick-Recommendation-for-Professional-League-of-Legends-Drafts">Who Picks What? Personalized Next-Pick Recommendation for Professional League of Legends Drafts<a class="anchor-link" href="#Who-Picks-What?-Personalized-Next-Pick-Recommendation-for-Professional-League-of-Legends-Drafts">¶</a></h1><p>In every professional League of Legends game, two teams take turns banning and picking champions (the <em>draft</em>) before the game starts. Analysts and coaches spend hours on draft prep: <em>"If we ban Azir, what will they first-pick? If they lock in Rumble, what's their next pick?"</em></p>
+<p>Framing - <strong>Personalized, sequential recommendation problem.</strong> Given the state of a draft (what's been banned and picked, which team is drafting, who is on that team, what the current meta is), <strong>rank all champions by how likely the drafting team is to pick each one next.</strong></p>
+<p><strong>Contents</strong></p>
 <ol>
 <li>Predictive task, evaluation &amp; baselines</li>
 <li>Data: collection, processing, exploratory analysis</li>
@@ -7821,7 +7534,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [ ]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -7833,6 +7546,7 @@ a.anchor-link {
 <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.preprocessing</span><span class="w"> </span><span class="kn">import</span> <span class="n">StandardScaler</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">roc_auc_score</span><span class="p">,</span> <span class="n">log_loss</span><span class="p">,</span> <span class="n">accuracy_score</span>
 
+<span class="c1"># For display, reproducibility, and plotting</span>
 <span class="n">pd</span><span class="o">.</span><span class="n">set_option</span><span class="p">(</span><span class="s2">"display.width"</span><span class="p">,</span> <span class="mi">140</span><span class="p">)</span>
 <span class="n">pd</span><span class="o">.</span><span class="n">set_option</span><span class="p">(</span><span class="s2">"display.max_columns"</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">rcParams</span><span class="o">.</span><span class="n">update</span><span class="p">({</span><span class="s2">"figure.dpi"</span><span class="p">:</span> <span class="mi">110</span><span class="p">,</span> <span class="s2">"axes.spines.top"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"axes.spines.right"</span><span class="p">:</span> <span class="kc">False</span><span class="p">})</span>
@@ -7849,19 +7563,19 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="1.-Predictive-task">1. Predictive task<a class="anchor-link" href="#1.-Predictive-task">¶</a></h2><p><strong>Task.</strong> For each pick in a professional draft, predict the champion that is picked.</p>
+<h2 id="1.-Predictive-task">1. Predictive task<a class="anchor-link" href="#1.-Predictive-task">¶</a></h2><p>Our task: For each pick in a professional draft, predict the champion that is picked.</p>
 <ul>
-<li><strong>Input (the "query")</strong>: everything a coach knows at that moment — champions already banned/picked in this game, champions used earlier in the same series (Fearless Draft, see §2), which team is picking and at which of the 10 pick slots, the five players on each team and which roles are still unfilled, and the date (meta).</li>
+<li><strong>Input</strong>: everything a coach knows at that moment. Champions already banned/picked in this game, champions used earlier in the same series (Fearless Draft, see section 2), which team is picking and at which of the 10 pick slots, the five players on each team and which roles are still unfilled, and the date (meta).</li>
 <li><strong>Output</strong>: a ranking over all <em>legal</em> champions (not banned, not picked, not used earlier in the series).</li>
 <li><strong>Personalization</strong>: the "user" is the drafting team and its players. Pro players have small champion pools, so knowing <em>who</em> is drafting should help a lot.</li>
 </ul>
-<p><strong>Evaluation.</strong> Exactly one champion is correct per query, so we use ranking metrics:</p>
+<p><strong>Evaluation</strong>: Exactly one champion is correct per query, so we use ranking metrics:</p>
 <ul>
 <li><strong>Hit@k</strong> (k = 1, 5, 10): is the true pick in the top-k? Hit@5/10 matches how a coach would use this ("what are their likely 5 options?").</li>
 <li><strong>MRR</strong> (mean reciprocal rank): rewards ranking the true pick high, using the full ranking.</li>
 </ul>
-<p><strong>Baselines.</strong> Random (legal) champion; global popularity; recent-meta popularity; role-aware meta popularity; the drafting players' personal champion pools; co-occurrence (synergy/counter) statistics; a BPR latent-factor model (player × champion). Our final models combine these signals in a learned ranker.</p>
-<p><strong>Validity.</strong> We use a strict <strong>temporal split</strong> (train on the past, test on the future), and every feature is computed <strong>causally</strong> (only from games played <em>before</em> the game being predicted). The test period includes the 2026 World Championship, so it tests generalization to new patches/meta.</p>
+<p><strong>Baselines</strong>: Random (legal) champion; global popularity; recent-meta popularity; role-aware meta popularity; the drafting players' personal champion pools; co-occurrence (synergy/counter) statistics; a BPR latent-factor model (player × champion). Our final models combine these signals in a learned ranker.</p>
+<p><strong>Validity</strong>: We use a <strong>temporal split</strong> (train on the past, test on the future), and every feature is computed <strong>causally</strong> (only from games played before the game being predicted). The test period includes the 2026 World Championship, so it tests generalization to new patches/meta.</p>
 </div>
 </div>
 </div>
@@ -7872,8 +7586,8 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="2.-Data:-collection,-processing-&amp;-exploratory-analysis">2. Data: collection, processing &amp; exploratory analysis<a class="anchor-link" href="#2.-Data:-collection,-processing-&amp;-exploratory-analysis">¶</a></h2><p><strong>Source.</strong> <a href="https://oracleselixir.com/">Oracle's Elixir</a> publishes free yearly CSVs of professional LoL games (collected from Riot's official esports match data and league websites). Each game has 12 rows: 10 player rows (player, team, role, champion, stats) and 2 team rows (side, 5 bans, 5 picks <strong>in draft order</strong>, result, patch, league, date).</p>
-<p>We use the <strong>2025</strong> and <strong>2026</strong> files (2026 runs through 29 Nov 2026, i.e. through Worlds 2026). The data was downloaded from the public Oracle's Elixir Google Drive into <code>data/</code>.</p>
+<h2 id="2.-Data-collection,-processing,-EDA">2. Data collection, processing, EDA<a class="anchor-link" href="#2.-Data-collection,-processing,-EDA">¶</a></h2><p><strong>Source</strong>: <a href="https://oracleselixir.com/">Oracle's Elixir</a> publishes free yearly CSVs of professional LoL games (collected from Riot's official esports match data and league websites). Each game has 12 rows: 10 player rows (player, team, role, champion, stats) and 2 team rows (side, 5 bans, 5 picks <strong>in draft order</strong>, result, patch, league, date).</p>
+<p>We used the 2025 and 2026 files (2026 runs through 29 Nov 2026, i.e. through Worlds 2026). The data was downloaded from the public Oracle's Elixir Google Drive into our local <code>data/</code> folder.</p>
 </div>
 </div>
 </div>
@@ -8029,12 +7743,11 @@ a.anchor-link {
 </tr>
 </tbody>
 </table>
-<p>Two 2025–26 details matter:</p>
 <ul>
-<li><strong>First pick is not always blue side.</strong> In 2026 a new "first selection" rule lets a team choose side <em>or</em> first pick, so ~30% of 2026 games have red side picking first. We use the <code>firstPick</code> column rather than assuming blue.</li>
-<li><strong>Fearless Draft.</strong> Champions picked in earlier games of a series are unavailable for both teams for the rest of the series (verified below). We group games into series and remove these champions from the candidate set.</li>
+<li><strong>The first pick is not always the blue side.</strong> In 2026 a new "first selection" rule lets a team choose side <em>or</em> first pick, so ~30% of 2026 games have red side picking first. We use the <code>firstPick</code> column rather than assuming blue.</li>
+<li>What is <strong>Fearless Draft</strong>? Champions picked in earlier games of a series are unavailable for both teams for the rest of the series (verified below). We group games into series and remove these champions from the candidate set.</li>
 </ul>
-<p>Cleaning: we keep games with 2 team rows + 10 player rows, all 10 picks recorded, picks consistent with the champions players actually played, and a known first-pick team. Each pick is linked to the player who played that champion. Some smaller leagues appear to record picks in <em>role order</em> (top→support) rather than draft order; we drop leagues where &gt;15% of drafts are exactly in role order (vs ~4% in major leagues).</p>
+<p>For cleaning, we keep games with 2 team rows + 10 player rows, all 10 picks recorded, picks consistent with the champions players actually played, and a known first-pick team. Each pick is linked to the player who played that champion. Some smaller leagues appear to record picks in <em>role order</em> (top -&gt; support) rather than draft order. We drop leagues where &gt;15% of drafts are exactly in role order (vs ~4% in major leagues).</p>
 </div>
 </div>
 </div>
@@ -8168,7 +7881,7 @@ clean games: 17,696  (2025-01-11 to 2026-11-29), leagues: 47
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="2.2-Exploratory-analysis">2.2 Exploratory analysis<a class="anchor-link" href="#2.2-Exploratory-analysis">¶</a></h3>
+<h3 id="2.2-Exploratory-Data-Analysis">2.2 Exploratory Data Analysis<a class="anchor-link" href="#2.2-Exploratory-Data-Analysis">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8436,13 +8149,13 @@ game_in_series
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>EDA takeaways that shape the model</strong></p>
+<p><strong>Some key points</strong></p>
 <ul>
-<li><strong>Popularity is very skewed</strong> (long tail) → popularity baselines are strong; random is hopeless.</li>
-<li><strong>The meta shifts patch to patch</strong> → popularity must be <em>recent</em>, not all-time.</li>
-<li><strong>Pros have narrow pools</strong> (most of their games are on a handful of champions) → personalization via the drafting team's players should help.</li>
-<li><strong>Roles are drafted in a predictable order</strong> (e.g., supports/junglers early, top/mid often late as counterpicks) → the slot and the <em>still-open roles</em> constrain the pick.</li>
-<li><strong>Fearless Draft</strong> removes up to 40 champions in game 5 → the candidate set must be computed per game.</li>
+<li><strong>Popularity is very skewed</strong> (long tail) -&gt; popularity baselines are strong; random is not worth it.</li>
+<li><strong>The meta shifts patch to patch</strong> -&gt; popularity must be recent, not all-time.</li>
+<li><strong>Pros have narrow pools</strong> (most of their games are on a handful of champions) -&gt; personalization via the drafting team's players should help.</li>
+<li><strong>Roles are drafted in a predictable order</strong> (e.g., supports/junglers early, top/mid often late as counterpicks) -&gt; the slot and the still-open roles constrain the pick.</li>
+<li><strong>Fearless Draft</strong> removes up to 40 champions in game 5 -&gt; the candidate set must be computed per game.</li>
 </ul>
 </div>
 </div>
@@ -8455,64 +8168,54 @@ game_in_series
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="3.-Modeling">3. Modeling<a class="anchor-link" href="#3.-Modeling">¶</a></h2><h3 id="3.1-Formulation">3.1 Formulation<a class="anchor-link" href="#3.1-Formulation">¶</a></h3><p>Each pick is a <strong>query</strong> $q$ = (game state, drafting team, slot). The candidates are the legal champions $\mathcal{C}_q$. A model assigns a score $s(q, c)$ and we rank $\mathcal{C}_q$ by score. This is the same structure as the course's implicit-feedback recommenders (one positive item per interaction, rank the rest), with a <strong>sequential</strong> element (earlier picks in the draft) and <strong>personalization</strong> (the drafting players).</p>
-<h3 id="3.2-Features-(all-computed-causally)">3.2 Features (all computed <em>causally</em>)<a class="anchor-link" href="#3.2-Features-(all-computed-causally)">¶</a></h3><p>We stream through games in chronological order. Before each game we compute features from counts of <strong>previous games only</strong>, then update the counts with that game. Features for candidate $c$:</p>
+<h3 id="3.2-Features-(all-computed-causally)">3.2 Features (all computed <em>causally</em>)<a class="anchor-link" href="#3.2-Features-(all-computed-causally)">¶</a></h3><p>We stream through games in chronological order. Before each game we compute features from counts of previous games only, then update the counts with that game. Features for candidate $c$:</p>
 <table>
 <thead>
 <tr>
 <th>Feature</th>
 <th>Intuition</th>
-<th>Course concept</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>glob_pop</code></td>
 <td>all-time pick count</td>
-<td>popularity baseline</td>
 </tr>
 <tr>
 <td><code>meta_pick</code>, <code>meta_presence</code></td>
 <td>exponentially-decayed (14-day half-life) pick / pick+ban counts</td>
-<td>temporal dynamics</td>
 </tr>
 <tr>
 <td><code>role_fit</code></td>
 <td>max over the team's <strong>open roles</strong> of recent $P(c \mid \text{role})$</td>
-<td></td>
 </tr>
 <tr>
 <td><code>player_pool</code>, <code>player_recent</code>, <code>player_share</code></td>
 <td>max over the team's open-role players of how often they've played $c$ (all-time, 60-day decay, share)</td>
-<td>personalization / user history</td>
 </tr>
 <tr>
 <td><code>team_pool</code></td>
 <td>how often this team has picked $c$</td>
-<td></td>
 </tr>
 <tr>
 <td><code>opp_pool</code></td>
 <td>how much the <strong>enemy</strong> open-role players like $c$ ("deny" picks)</td>
-<td></td>
 </tr>
 <tr>
 <td><code>ally_syn</code>, <code>enemy_ctr</code></td>
 <td>avg lift of $c$ with already-picked allies / enemies</td>
-<td>item-to-item co-occurrence (Markov-style)</td>
 </tr>
 <tr>
 <td><code>slot_prior</code></td>
 <td>$\log P(c \mid \text{slot})$ — "blind-pickable" champions go early</td>
-<td>sequential</td>
 </tr>
 <tr>
 <td><code>bpr</code></td>
 <td>BPR latent-factor score, max over open-role players</td>
-<td>latent factor model (BPR)</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Note on information leakage.</strong> We use which roles each <em>earlier</em> pick went to (to know which roles are still open). In reality flex picks hide this until the game starts, so this is an optimistic simplification; the pick being predicted itself never leaks. <strong>In §4.1 we quantify this</strong> by re-running everything with role-agnostic features.</p>
+<p>Regarding information leakage, we use which roles each earlier pick went to (to know which roles are still open). In reality flex picks hide this until the game starts, so this is an optimistic simplification; the pick being predicted itself never leaks.</p>
 <h3 id="3.3-Models">3.3 Models<a class="anchor-link" href="#3.3-Models">¶</a></h3><ul>
 <li><strong>Baselines</strong>: each a single-signal ranker (random, popularity, meta, role-aware meta, player pool, co-occurrence, BPR).</li>
 <li><strong>Logistic-regression ranker</strong>: a linear model over all features, trained to separate the true pick from sampled legal negatives (pointwise learning-to-rank).</li>
@@ -8595,7 +8298,7 @@ games per split: {'history(2025)': 8874, 'train': 6048, 'val': 1727, 'test': 104
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="3.5-BPR-latent-factor-model-(player-%C3%97-champion)">3.5 BPR latent-factor model (player × champion)<a class="anchor-link" href="#3.5-BPR-latent-factor-model-(player-%C3%97-champion)">¶</a></h3><p>Bayesian Personalized Ranking from class: each time player $u$ plays champion $i$, sample a champion $j$ and maximize $\ln\sigma(\hat{x}_{ui} - \hat{x}_{uj})$ with $\hat{x}_{ui} = \beta_i + \gamma_u\cdot\gamma_i$. Trained on 2025 only (so it is out-of-sample for 2026). Implemented in NumPy with mini-batch SGD.</p>
+<h3 id="3.5-BPR-latent-factor-model-(player-%C3%97-champion)">3.5 BPR latent-factor model (player × champion)<a class="anchor-link" href="#3.5-BPR-latent-factor-model-(player-%C3%97-champion)">¶</a></h3><p>Bayesian Personalized Ranking from class: each time player $u$ plays champion $i$, sample a champion $j$ and maximize $\ln\sigma(\hat{x}_{ui} - \hat{x}_{uj})$ with $\hat{x}_{ui} = \beta_i + \gamma_u\cdot\gamma_i$. Trained on 2025 only (so it is out-of-sample for 2026).</p>
 </div>
 </div>
 </div>
@@ -8972,7 +8675,7 @@ games per split: {'history(2025)': 8874, 'train': 6048, 'val': 1727, 'test': 104
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Model trade-offs</strong></p>
+<p><strong>Some model trade-offs</strong></p>
 <ul>
 <li><em>Popularity / meta baselines</em>: trivial and fast, no personalization; meta needs a decay window choice.</li>
 <li><em>Player pool</em>: strong, interpretable personalization; fails for new players (cold start) and ignores the draft context.</li>
@@ -8991,8 +8694,8 @@ games per split: {'history(2025)': 8874, 'train': 6048, 'val': 1727, 'test': 104
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="4.-Evaluation">4. Evaluation<a class="anchor-link" href="#4.-Evaluation">¶</a></h2><p><strong>Protocol.</strong> For every pick in the test period (15 Sep – 29 Nov 2026), each model ranks all legal champions (bans, earlier picks, and Fearless-locked champions removed). We report Hit@1/5/10 and MRR.</p>
-<p><strong>Why these metrics?</strong> Each query has exactly one correct item, so precision/recall@k collapse to Hit@k. Accuracy (= Hit@1) alone is too harsh: in drafting, a top-5 shortlist is what a coach actually prepares for. MRR summarizes the whole ranking in one number. AUC would be dominated by the many easy negatives (off-meta champions nobody picks), so it overstates quality.</p>
+<h2 id="4.-Evaluation">4. Evaluation<a class="anchor-link" href="#4.-Evaluation">¶</a></h2><p>For every pick in the test period (15 Sep – 29 Nov 2026), each model ranks all legal champions (bans, earlier picks, and Fearless-locked champions removed). We report Hit@1/5/10 and MRR.</p>
+<p>Each query has exactly one correct item, so precision/recall@k collapse to Hit@k. Accuracy (= Hit@1) alone is too harsh: in drafting, a short top-5 list is what a coach actually prepares for. MRR summarizes the whole ranking in one number. AUC would be dominated by the many easy negatives (off-meta champions nobody picks), so it overstates quality.</p>
 </div>
 </div>
 </div>
@@ -9513,8 +9216,8 @@ slot B5 (mid): true = Twisted Fate model top-5 = ['LeBlanc', 'Ryze', 'Ahri', 'Tw
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="4.1-Robustness:-how-much-do-we-gain-from-knowing-which-roles-are-still-open?">4.1 Robustness: how much do we gain from knowing which roles are still open?<a class="anchor-link" href="#4.1-Robustness:-how-much-do-we-gain-from-knowing-which-roles-are-still-open?">¶</a></h3><p>Our main features assume we know which role each <em>earlier</em> pick went to (so we know which roles, and therefore which players, are still "open"). In real pro drafts, <strong>flex picks</strong> (champions playable in several roles) hide this until the game loads, so this is optimistic.</p>
-<p>To measure how optimistic, we re-train and re-evaluate with <strong>role-agnostic</strong> versions of every role-dependent feature: <code>role_fit</code> becomes the max over <em>all</em> roles, and the player-pool, BPR and opponent-pool features take the max over <em>all five</em> players on the team, not only the open-role ones. Everything else (draft context, meta, Fearless legality) is unchanged.</p>
+<h3 id="4.1-Robustness:-how-much-do-we-gain-from-knowing-which-roles-are-still-open?">4.1 Robustness: how much do we gain from knowing which roles are still open?<a class="anchor-link" href="#4.1-Robustness:-how-much-do-we-gain-from-knowing-which-roles-are-still-open?">¶</a></h3><p>Our main features assume we know which role each earlier pick went to (so we know which roles, and therefore which players, are still "open"). In real pro drafts, <strong>flex picks</strong> (champions playable in several roles) hide this until the game loads, so this is optimistic.</p>
+<p>To measure how optimistic, we re-train and re-evaluate with <strong>role-agnostic</strong> versions of every role-dependent feature: <code>role_fit</code> becomes the max over all roles, and the player-pool, BPR and opponent-pool features take the max over all five players on the team, not only the open-role ones. Everything else (draft context, meta, Fearless legality) is unchanged.</p>
 </div>
 </div>
 </div>
@@ -9713,11 +9416,11 @@ slot B5 (mid): true = Twisted Fate model top-5 = ['LeBlanc', 'Ryze', 'Ahri', 'Tw
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Takeaway.</strong></p>
+<p><strong>Takeaways</strong></p>
 <ul>
 <li>Role knowledge matters most for the <strong>last picks</strong> (A5: 0.45 → 0.37 MRR, B5: 0.43 → 0.32): with one role left, knowing roles pins down exactly which player is picking and therefore their champion pool. Early picks barely change (A1: 0.46 → 0.44), since all roles are open anyway.</li>
 <li>Overall, the GBT ranker drops from 0.403 to 0.359 MRR (Hit@5 0.60 → 0.54), but it is <strong>still far above every baseline</strong> (recent meta, which needs no role info: 0.180 MRR). The draft context (allies already picked, meta, slot) carries most of the signal.</li>
-<li>Interesting reversal: without role info the <strong>linear model (0.370) beats the trees (0.359)</strong>. The trees apparently exploit sharp role-dependent interactions that disappear once roles are hidden, while the linear model degrades more gracefully.</li>
+<li>Interestingly, without role info the <strong>linear model (0.370) beats the trees (0.359)</strong>. The trees apparently exploit sharp role-dependent interactions that disappear once roles are hidden, while the linear model degrades more gracefully.</li>
 <li>The "roles unknown" numbers are an honest lower bound; a real analyst is somewhere in between, since most champions are <em>not</em> flex picks and their role is obvious.</li>
 </ul>
 </div>
@@ -9730,12 +9433,12 @@ slot B5 (mid): true = Twisted Fate model top-5 = ['LeBlanc', 'Ryze', 'Ahri', 'Tw
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="4.2-Side-study:-does-the-draft-predict-who-wins?">4.2 Side study: does the draft predict who wins?<a class="anchor-link" href="#4.2-Side-study:-does-the-draft-predict-who-wins?">¶</a></h3><p>A natural follow-up question: if we can predict drafts, can drafts predict results? We predict <code>blue_win</code> for each game using information available after the draft:</p>
+<h3 id="4.2-Side-study:-does-the-draft-predict-who-wins?">4.2 Side study: does the draft predict who wins?<a class="anchor-link" href="#4.2-Side-study:-does-the-draft-predict-who-wins?">¶</a></h3><p>A natural follow-up question: if we can predict drafts, can drafts predict results? We predict <code>blue_win</code> for each game using information available after the draft.</p>
 <ul>
-<li><strong>Blue-side baseline</strong>: always predict blue.</li>
-<li><strong>Elo</strong>: team strength only (causal Elo, K=24, updated after each game).</li>
-<li><strong>Draft only</strong>: champion one-hot (+1 blue, −1 red), first-pick indicator, and "comfort" difference (how often each player has played their champion).</li>
-<li><strong>Elo + draft</strong>.</li>
+<li><strong>Blue-side baseline</strong>: always predict blue</li>
+<li><strong>Elo</strong>: team strength only (causal Elo, K=24, updated after each game)</li>
+<li><strong>Draft only</strong>: champion one-hot (+1 blue, −1 red), first-pick indicator, and "comfort" difference (how often each player has played their champion)</li>
+<li><strong>Elo + draft</strong></li>
 </ul>
 <p>Same temporal split: train on 2026-01 → 2026-09-14, test on the test period.</p>
 </div>
@@ -9877,13 +9580,23 @@ slot B5 (mid): true = Twisted Fate model top-5 = ['LeBlanc', 'Ryze', 'Ahri', 'Tw
 <li><strong>Win prediction from drafts.</strong> Semenov et al. (<em>AIST 2016</em>, "Performance of Machine Learning Algorithms in Predicting Game Outcome from Drafts in Dota 2") compare naive Bayes, logistic regression, gradient-boosted trees and <strong>factorization machines</strong> (best) for predicting the winner from the draft alone — the same model families as our side study, and factorization machines would be a natural course-model extension to capture champion–champion interactions. Our side study finds the draft carries some signal (AUC ≈ 0.61) but much less than team strength (Elo, AUC ≈ 0.68).</li>
 <li><strong>Course methods.</strong> Our framing is standard implicit-feedback recommendation: popularity baselines, BPR (Rendle et al., <em>UAI 2009</em>), item-to-item co-occurrence / Markov-chain style sequential signals (cf. FPMC, Rendle et al., <em>WWW 2010</em>), and temporal dynamics (decayed popularity, cf. Koren, <em>KDD 2009</em>).</li>
 </ul>
-<p><strong>How our results compare.</strong> Like DraftRec, we find personalization is a major signal — but in our setting the <em>draft context</em> (which roles are open, which allies are already locked in, e.g., bot–support duos) turns out to be at least as important: co-occurrence is the most valuable feature group in the ablation, and BPR adds nothing once raw player-pool counts are present. Results are not directly comparable to prior numbers: prior work uses solo-queue (DraftRec, millions of games) or Dota 2 (more heroes, different draft rules), while we have ~18k pro games with Fearless and first-selection rules that shrink and reshape the candidate set.</p>
+<p><strong>Results comparison</strong>: Like DraftRec, we find personalization is a major signal — but in our setting the <em>draft context</em> (which roles are open, which allies are already locked in, e.g., bot–support duos) turns out to be at least as important: co-occurrence is the most valuable feature group in the ablation, and BPR adds nothing once raw player-pool counts are present. Results are not directly comparable to prior numbers: prior work uses solo-queue (DraftRec, millions of games) or Dota 2 (more heroes, different draft rules), while we have ~18k pro games with Fearless and first-selection rules that shrink and reshape the candidate set.</p>
 <h2 id="Conclusion">Conclusion<a class="anchor-link" href="#Conclusion">¶</a></h2><ul>
 <li>Next-pick prediction in pro drafts is a personalized, sequential recommendation problem. The strongest signals are the draft context (allies already picked, open roles, pick slot), the drafting players' champion pools, and the recent meta; all-time popularity is weak because the meta moves fast.</li>
 <li>A learned ranker combining popularity, meta, role, player/team pools, co-occurrence, and BPR clearly beats every single-signal baseline.</li>
 <li>Knowing which roles are open is worth ~0.04 MRR (mostly in the last picks); even without it, the learned rankers keep ~90% of their performance.</li>
 <li>Limitations: flex picks (partly addressed in §4.1), static BPR, no explicit modeling of the opponent's <em>ban</em> strategy. Future work: sequence models (SASRec / Transformer over the draft) and predicting bans as well.</li>
 </ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=eba9da4d">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 </div>
 </div>
 </div>
